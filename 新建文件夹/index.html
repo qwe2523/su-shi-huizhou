@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>苏轼寓惠时空情感可视化系统</title>
+    <!-- 地图依赖 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- ECharts依赖 -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- 左侧：检索栏 + 地图 -->
+    <div class="left-panel">
+        <div class="search-bar">
+            <h3>多维检索</h3>
+                 <select id="timeSearch">
+        <option value="">全部时间</option>
+        <option value="1096">1096年</option>
+        <option value="1097">1097年</option>
+    </select>
+    <select id="locationSearch">
+        <option value="">全部地点</option>
+        <option value="嘉祐寺">嘉祐寺</option>
+        <option value="白鹤峰">白鹤峰新居</option>
+    </select>
+    <select id="emotionSearch">
+        <option value="">全部情感</option>
+        <option value="乐观豁达">乐观豁达</option>
+        <option value="悲痛孤寂">悲痛孤寂</option>
+    </select>
+    <button id="searchBtn">检索</button>
+  </div>
+        <div id="map"></div> <!-- 惠州地图容器 -->
+    </div>
+
+    <!-- 右侧：信息面板 + 情感曲线 -->
+    <div class="right-panel">
+        <div id="emotionChart"></div> <!-- 情感曲线 -->
+        <div id="infoPanel"> <!-- 详细信息面板 -->
+            <h3>诗词信息详情</h3>
+            <div id="poemContent"></div>
+            <div id="poemInfo"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 核心JS -->
+<script src="./js/map.js"></script>
+<script src="./js/chart.js"></script>
+<script src="./js/main.js"></script>
+</html>
